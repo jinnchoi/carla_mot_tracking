@@ -1,0 +1,643 @@
+{
+  "scored_at": "2026-12-13 11:15:22",
+  "seconds": 262,
+  "seqs": [
+    "seq21_clear_Town02",
+    "seq22_rain_Town02",
+    "seq23_night_Town02",
+    "seq24_clear_Town01",
+    "seq25_rain_Town01",
+    "seq26_night_Town01"
+  ],
+  "frozen": {
+    "frozen_at": "2026-12-13 11:10:44",
+    "detector": "A1",
+    "weights": "C:/autonomous/runs/detect/carla_y8n_e100/weights/best.pt",
+    "imgsz": 960,
+    "weights_sha256": "859fe44b7f7c887a582ee4defa66ecc14c6e45475bbc60ef7cf8abe3d01e0f54",
+    "base_weights": "C:/autonomous/runs/detect/carla_y8n_e100/weights/best.pt",
+    "base_weights_sha256": "859fe44b7f7c887a582ee4defa66ecc14c6e45475bbc60ef7cf8abe3d01e0f54",
+    "tracker_args": [
+      "--gmc",
+      "--oru",
+      "--ocr",
+      "--low-thr",
+      "0.1",
+      "--low-classes",
+      "0"
+    ],
+    "recovery": {
+      "variant": "T1P",
+      "low_thr": 0.1,
+      "margin": 0.0,
+      "low_classes": "0",
+      "mota_drop": {
+        "T0": 0.0,
+        "T1": 0.37909992372234935,
+        "T2": 0.37299771167048046,
+        "T1P": 0.0,
+        "T2P": 0.0
+      },
+      "macro": {
+        "T0": 0.5325917124128083,
+        "T1": 0.5376514579139259,
+        "T2": 0.5386291305058931,
+        "T1P": 0.5554565901322998,
+        "T2P": 0.5552010130353707
+      },
+      "decided_at": "2026-12-13 11:09:46"
+    },
+    "methods": {
+      "M1": "A0(기존 가중치, 640) + 기본 SORT",
+      "M2": "A1(기존 가중치, 960) + 내 SORT(카메라 보정+ORU+OCR)",
+      "M3": "A1(960) + 내 SORT + 복구 T1P",
+      "M4": "BoT-SORT(high 0.5, buffer 60) + A1 가중치, 960",
+      "M3x": "참고: C1(960, 960 + 표적 데이터) + M3와 같은 추적 설정 (조정용 규칙에서 제외된 후보, 시험용 열기 전에 추가)"
+    },
+    "botsort": {
+      "cfg": "botsort",
+      "high": 0.5,
+      "buffer": 60
+    },
+    "exploratory": {
+      "name": "C1",
+      "weights": "C:/autonomous/upgrade_v2/runs/C1_i960_e30_b8_s0/weights/last.pt",
+      "imgsz": 960,
+      "desc": "960 + 표적 데이터",
+      "weights_sha256": "e1099c72faa274a1d5d6392cd0d8c67b7faeb16df7aa727351be782455c76704"
+    },
+    "goals_vs_A1": {
+      "rain_small_ped_recall": 0.1,
+      "night_car_precision": 0.05,
+      "macro_IDF1": 0.0
+    },
+    "scripts_sha256": {
+      "sort_tracker.py": "64a007800d111b2fc38f9168a5c119e207e2a8ce07bd9343a099fad357c46c33",
+      "run_tracker.py": "6ffdcf752cdb577d5d515a30ae761a7d423e4c7fad9103469c4d898fa17e3f15",
+      "gmc.py": "e8e1c5f67d9bb5a92c211a70997aa0941fd26aa9a865ce821b870f5c9289a35a",
+      "eval_mot.py": "ed98b1b3cb09016fb68ef15fea9e0fd2c3c4bdcdccdcea6f7b20cf5757f4e7de",
+      "det_recall.py": "2480e3cf3e31962df5aaf17d700b33b854676455984681a2a6d642fb4bb1ac19",
+      "cache_detections_plus.py": "7dd84d2d79b30d8056b61e1913041a2333054ca8a895b85d822a88839e148b37",
+      "run_bytetrack.py": "2b33a75b8220ee93b7932757909be1b09a5692dad8bef6ec227d9c34c1a989fb",
+      "final_v2.py": "ad5c0a4dfe6faff4cdfeb9af4668aea7c837aa6aaac3299c4027dce25a47fb02",
+      "tp_paths.py": "5787591f3117d0d27dbae689b580dc4d6280934ac12898a9d0efb332663e725a"
+    },
+    "selection": {
+      "detector": "A1",
+      "imgsz": 960,
+      "weights": "C:/autonomous/runs/detect/carla_y8n_e100/weights/best.pt",
+      "det_dir": "dets_A1",
+      "tracker_args": [
+        "--gmc",
+        "--oru",
+        "--ocr"
+      ],
+      "candidates": {
+        "A0": {
+          "macro_IDF1": 0.50271342432621,
+          "rain_small_ped_recall": 0.18421052631578946,
+          "night_car_precision": 0.10879284649776454,
+          "Car_clear_MOTA": 0.7133550488599348,
+          "excluded": "밤 승용차 정밀도"
+        },
+        "A1": {
+          "macro_IDF1": 0.5325917124128083,
+          "rain_small_ped_recall": 0.26555023923444976,
+          "night_car_precision": 0.19174757281553398,
+          "Car_clear_MOTA": 0.7350705754614549,
+          "excluded": ""
+        },
+        "B0": {
+          "macro_IDF1": 0.5252489819448339,
+          "rain_small_ped_recall": 0.24043062200956938,
+          "night_car_precision": 0.14238952536824878,
+          "Car_clear_MOTA": 0.7231270358306189,
+          "excluded": "밤 승용차 정밀도"
+        },
+        "B1": {
+          "macro_IDF1": 0.550428667136345,
+          "rain_small_ped_recall": 0.2021531100478469,
+          "night_car_precision": 0.14513788098693758,
+          "Car_clear_MOTA": 0.8219326818675353,
+          "excluded": "밤 승용차 정밀도"
+        },
+        "C1": {
+          "macro_IDF1": 0.5568782682803911,
+          "rain_small_ped_recall": 0.2715311004784689,
+          "night_car_precision": 0.16111111111111112,
+          "Car_clear_MOTA": 0.8273615635179153,
+          "excluded": "밤 승용차 정밀도"
+        },
+        "C2": {
+          "macro_IDF1": 0.5462981863941164,
+          "rain_small_ped_recall": 0.284688995215311,
+          "night_car_precision": 0.09502262443438914,
+          "Car_clear_MOTA": 0.8045602605863192,
+          "excluded": "밤 승용차 정밀도"
+        }
+      },
+      "selected_at": "2026-12-13 10:51:05",
+      "recovery": {
+        "variant": "T1P",
+        "low_thr": 0.1,
+        "margin": 0.0,
+        "low_classes": "0",
+        "mota_drop": {
+          "T0": 0.0,
+          "T1": 0.37909992372234935,
+          "T2": 0.37299771167048046,
+          "T1P": 0.0,
+          "T2P": 0.0
+        },
+        "macro": {
+          "T0": 0.5325917124128083,
+          "T1": 0.5376514579139259,
+          "T2": 0.5386291305058931,
+          "T1P": 0.5554565901322998,
+          "T2P": 0.5552010130353707
+        },
+        "decided_at": "2026-12-13 11:09:46"
+      }
+    }
+  },
+  "methods": {
+    "M1": "sort_yolo_m1",
+    "M2": "sort_yolo_m2",
+    "M3": "sort_yolo_m3",
+    "M4": "botsort_m4",
+    "M3x": "sort_yolo_m3x"
+  },
+  "summary": {
+    "M1": {
+      "Pedestrian_clear": {
+        "MOTA": 0.3879539415411869,
+        "IDF1": 0.5656565656565656,
+        "IDSW": 4,
+        "GT": 1129,
+        "IDSW_per_1kTP": 8.032128514056225
+      },
+      "Pedestrian_rain": {
+        "MOTA": 0.23374261027739884,
+        "IDF1": 0.32827356130108426,
+        "IDSW": 21,
+        "GT": 4398,
+        "IDSW_per_1kTP": 15.873015873015873
+      },
+      "Pedestrian_night": {
+        "MOTA": 0.3798076923076923,
+        "IDF1": 0.5147563486616334,
+        "IDSW": 2,
+        "GT": 1040,
+        "IDSW_per_1kTP": 4.914004914004914
+      },
+      "Pedestrian_all": {
+        "MOTA": 0.2833866301202984,
+        "IDF1": 0.4017515051997811,
+        "IDSW": 27,
+        "GT": 6567,
+        "IDSW_per_1kTP": 12.118491921005386
+      },
+      "Car_clear": {
+        "MOTA": -0.6210526315789473,
+        "IDF1": 0.37281553398058254,
+        "IDSW": 1,
+        "GT": 190,
+        "IDSW_per_1kTP": 9.615384615384615
+      },
+      "Car_rain": {
+        "MOTA": 0.2968299711815562,
+        "IDF1": 0.6855305466237942,
+        "IDSW": 5,
+        "GT": 694,
+        "IDSW_per_1kTP": 9.328358208955224
+      },
+      "Car_night": {
+        "MOTA": 0.8429817605075337,
+        "IDF1": 0.913151364764268,
+        "IDSW": 2,
+        "GT": 1261,
+        "IDSW_per_1kTP": 1.8001800180018002
+      },
+      "Car_all": {
+        "MOTA": 0.5365967365967366,
+        "IDF1": 0.7722816399286988,
+        "IDSW": 8,
+        "GT": 2145,
+        "IDSW_per_1kTP": 4.568817818389491
+      },
+      "macro_IDF1": 0.5633639868313214,
+      "macro_by_town": {
+        "Town02": 0.5951162894706482,
+        "Town01": 0.514600817392775
+      }
+    },
+    "M2": {
+      "Pedestrian_clear": {
+        "MOTA": 0.5482728077945085,
+        "IDF1": 0.6984126984126984,
+        "IDSW": 6,
+        "GT": 1129,
+        "IDSW_per_1kTP": 8.658008658008658
+      },
+      "Pedestrian_rain": {
+        "MOTA": 0.2976352887676217,
+        "IDF1": 0.368565434887849,
+        "IDSW": 26,
+        "GT": 4398,
+        "IDSW_per_1kTP": 16.592214422463307
+      },
+      "Pedestrian_night": {
+        "MOTA": -0.006730769230769207,
+        "IDF1": 0.44842615012106535,
+        "IDSW": 2,
+        "GT": 1040,
+        "IDSW_per_1kTP": 3.9215686274509802
+      },
+      "Pedestrian_all": {
+        "MOTA": 0.2925232221714634,
+        "IDF1": 0.4462174940898345,
+        "IDSW": 34,
+        "GT": 6567,
+        "IDSW_per_1kTP": 12.274368231046932
+      },
+      "Car_clear": {
+        "MOTA": 0.41052631578947374,
+        "IDF1": 0.6288951841359773,
+        "IDSW": 1,
+        "GT": 190,
+        "IDSW_per_1kTP": 8.264462809917354
+      },
+      "Car_rain": {
+        "MOTA": 0.5936599423631124,
+        "IDF1": 0.7910014513788098,
+        "IDSW": 2,
+        "GT": 694,
+        "IDSW_per_1kTP": 3.6429872495446265
+      },
+      "Car_night": {
+        "MOTA": 0.541633624107851,
+        "IDF1": 0.712083540527101,
+        "IDSW": 1,
+        "GT": 1261,
+        "IDSW_per_1kTP": 1.394700139470014
+      },
+      "Car_all": {
+        "MOTA": 0.5468531468531468,
+        "IDF1": 0.7332977017637627,
+        "IDSW": 4,
+        "GT": 2145,
+        "IDSW_per_1kTP": 2.883922134102379
+      },
+      "macro_IDF1": 0.6078974099105835,
+      "macro_by_town": {
+        "Town02": 0.6516084144975534,
+        "Town01": 0.4150594633131349
+      }
+    },
+    "M3": {
+      "Pedestrian_clear": {
+        "MOTA": 0.5606731620903455,
+        "IDF1": 0.7002570694087403,
+        "IDSW": 5,
+        "GT": 1129,
+        "IDSW_per_1kTP": 6.87757909215956
+      },
+      "Pedestrian_rain": {
+        "MOTA": 0.3326512050932242,
+        "IDF1": 0.4199442551873645,
+        "IDSW": 25,
+        "GT": 4398,
+        "IDSW_per_1kTP": 14.092446448703495
+      },
+      "Pedestrian_night": {
+        "MOTA": -0.006730769230769207,
+        "IDF1": 0.46917014371812704,
+        "IDSW": 2,
+        "GT": 1040,
+        "IDSW_per_1kTP": 3.597122302158273
+      },
+      "Pedestrian_all": {
+        "MOTA": 0.31810567991472516,
+        "IDF1": 0.4816287878787879,
+        "IDSW": 32,
+        "GT": 6567,
+        "IDSW_per_1kTP": 10.46777886817141
+      },
+      "Car_clear": {
+        "MOTA": 0.41052631578947374,
+        "IDF1": 0.6288951841359773,
+        "IDSW": 1,
+        "GT": 190,
+        "IDSW_per_1kTP": 8.264462809917354
+      },
+      "Car_rain": {
+        "MOTA": 0.5936599423631124,
+        "IDF1": 0.7910014513788098,
+        "IDSW": 2,
+        "GT": 694,
+        "IDSW_per_1kTP": 3.6429872495446265
+      },
+      "Car_night": {
+        "MOTA": 0.541633624107851,
+        "IDF1": 0.712083540527101,
+        "IDSW": 1,
+        "GT": 1261,
+        "IDSW_per_1kTP": 1.394700139470014
+      },
+      "Car_all": {
+        "MOTA": 0.5468531468531468,
+        "IDF1": 0.7332977017637627,
+        "IDSW": 4,
+        "GT": 2145,
+        "IDSW_per_1kTP": 2.883922134102379
+      },
+      "macro_IDF1": 0.6202252740593533,
+      "macro_by_town": {
+        "Town02": 0.6647010399682326,
+        "Town01": 0.4287267992858568
+      }
+    },
+    "M4": {
+      "Pedestrian_clear": {
+        "MOTA": 0.5429583702391496,
+        "IDF1": 0.6929303831624393,
+        "IDSW": 3,
+        "GT": 1129,
+        "IDSW_per_1kTP": 4.477611940298507
+      },
+      "Pedestrian_rain": {
+        "MOTA": 0.2980900409276944,
+        "IDF1": 0.3691558441558442,
+        "IDSW": 23,
+        "GT": 4398,
+        "IDSW_per_1kTP": 14.857881136950905
+      },
+      "Pedestrian_night": {
+        "MOTA": -0.018269230769230704,
+        "IDF1": 0.45259647451167223,
+        "IDSW": 2,
+        "GT": 1040,
+        "IDSW_per_1kTP": 3.838771593090211
+      },
+      "Pedestrian_all": {
+        "MOTA": 0.2900867976244861,
+        "IDF1": 0.44580696202531644,
+        "IDSW": 28,
+        "GT": 6567,
+        "IDSW_per_1kTP": 10.222709017889741
+      },
+      "Car_clear": {
+        "MOTA": 0.49473684210526314,
+        "IDF1": 0.6548672566371682,
+        "IDSW": 1,
+        "GT": 190,
+        "IDSW_per_1kTP": 8.19672131147541
+      },
+      "Car_rain": {
+        "MOTA": 0.6757925072046109,
+        "IDF1": 0.8280060882800608,
+        "IDSW": 1,
+        "GT": 694,
+        "IDSW_per_1kTP": 1.834862385321101
+      },
+      "Car_night": {
+        "MOTA": 0.5448057097541634,
+        "IDF1": 0.7147117296222664,
+        "IDSW": 0,
+        "GT": 1261,
+        "IDSW_per_1kTP": 0.0
+      },
+      "Car_all": {
+        "MOTA": 0.5827505827505828,
+        "IDF1": 0.7497953615279672,
+        "IDSW": 2,
+        "GT": 2145,
+        "IDSW_per_1kTP": 1.443001443001443
+      },
+      "macro_IDF1": 0.6187112960615752,
+      "macro_by_town": {
+        "Town02": 0.6591192584763593,
+        "Town01": 0.43277112357398984
+      }
+    },
+    "M3x": {
+      "Pedestrian_clear": {
+        "MOTA": 0.5589016829052258,
+        "IDF1": 0.7341640706126688,
+        "IDSW": 2,
+        "GT": 1129,
+        "IDSW_per_1kTP": 2.797202797202797
+      },
+      "Pedestrian_rain": {
+        "MOTA": 0.41200545702592084,
+        "IDF1": 0.4561782579338285,
+        "IDSW": 27,
+        "GT": 4398,
+        "IDSW_per_1kTP": 11.143210895583987
+      },
+      "Pedestrian_night": {
+        "MOTA": 0.4326923076923077,
+        "IDF1": 0.5792474344355758,
+        "IDSW": 4,
+        "GT": 1040,
+        "IDSW_per_1kTP": 6.8493150684931505
+      },
+      "Pedestrian_all": {
+        "MOTA": 0.440536013400335,
+        "IDF1": 0.5239512855209743,
+        "IDSW": 33,
+        "GT": 6567,
+        "IDSW_per_1kTP": 8.866200967221923
+      },
+      "Car_clear": {
+        "MOTA": 0.5368421052631579,
+        "IDF1": 0.7333333333333333,
+        "IDSW": 0,
+        "GT": 190,
+        "IDSW_per_1kTP": 0.0
+      },
+      "Car_rain": {
+        "MOTA": 0.6296829971181557,
+        "IDF1": 0.7890044576523031,
+        "IDSW": 7,
+        "GT": 694,
+        "IDSW_per_1kTP": 12.773722627737227
+      },
+      "Car_night": {
+        "MOTA": 0.8017446471054719,
+        "IDF1": 0.9,
+        "IDSW": 0,
+        "GT": 1261,
+        "IDSW_per_1kTP": 0.0
+      },
+      "Car_all": {
+        "MOTA": 0.7226107226107226,
+        "IDF1": 0.8510536398467433,
+        "IDSW": 7,
+        "GT": 2145,
+        "IDSW_per_1kTP": 3.9018952062430325
+      },
+      "macro_IDF1": 0.6986545923279516,
+      "macro_by_town": {
+        "Town02": 0.7134874700242589,
+        "Town01": 0.6044011967841995
+      }
+    }
+  },
+  "det": {
+    "dets_A0": {
+      "rain_small_ped_recall": 0.16233766233766234,
+      "night_car_precision": 0.9249793899422918,
+      "ped_recall": 0.38145271813613524,
+      "ped_small_recall": 0.19676874849288642,
+      "ped_precision": 0.8261873350923483,
+      "car_recall": 0.8475524475524475,
+      "car_precision": 0.7154663518299882
+    },
+    "dets_A1": {
+      "rain_small_ped_recall": 0.24567099567099568,
+      "night_car_precision": 0.907292954264524,
+      "ped_recall": 0.45089081772498857,
+      "ped_small_recall": 0.3146853146853147,
+      "ped_precision": 0.7605959414333419,
+      "car_recall": 0.6671328671328671,
+      "car_precision": 0.8135304150085275
+    },
+    "dets_C1": {
+      "rain_small_ped_recall": 0.37337662337662336,
+      "night_car_precision": 0.8908091123330715,
+      "ped_recall": 0.5494137353433836,
+      "ped_small_recall": 0.39474318784663615,
+      "ped_precision": 0.8437792329279701,
+      "car_recall": 0.855011655011655,
+      "car_precision": 0.8663202645252717
+    }
+  },
+  "goals": {
+    "rain_small_ped_recall": {
+      "A1": 0.24567099567099568,
+      "selected": 0.24567099567099568,
+      "diff": 0.0,
+      "target": 0.1,
+      "met": false
+    },
+    "night_car_precision": {
+      "A1": 0.907292954264524,
+      "selected": 0.907292954264524,
+      "diff": 0.0,
+      "target": 0.05,
+      "met": false
+    },
+    "macro_IDF1": {
+      "A1": 0.6078974099105835,
+      "selected": 0.6202252740593533,
+      "diff": 0.012327864148769851,
+      "target": 0.0,
+      "met": true
+    }
+  },
+  "goals_explore": {
+    "rain_small_ped_recall": {
+      "A1": 0.24567099567099568,
+      "selected": 0.37337662337662336,
+      "diff": 0.12770562770562768,
+      "target": 0.1,
+      "met": true
+    },
+    "night_car_precision": {
+      "A1": 0.907292954264524,
+      "selected": 0.8908091123330715,
+      "diff": -0.01648384193145258,
+      "target": 0.05,
+      "met": false
+    },
+    "macro_IDF1": {
+      "A1": 0.6078974099105835,
+      "selected": 0.6986545923279516,
+      "diff": 0.09075718241736808,
+      "target": 0.0,
+      "met": true
+    }
+  },
+  "sign_tests": {
+    "M3 vs M2": {
+      "wins": 5,
+      "losses": 0,
+      "ties": 0,
+      "p": 0.0625,
+      "diffs": [
+        0.0009221854980210331,
+        0.02800475028721172,
+        0.010350940626805416,
+        0.016037364470392,
+        0.011297307475051754
+      ]
+    },
+    "M3 vs M1": {
+      "wins": 3,
+      "losses": 2,
+      "ties": 0,
+      "p": 1.0,
+      "diffs": [
+        0.1953400769537848,
+        0.051082050748450736,
+        -0.037667876209481865,
+        0.0873070644523779,
+        -0.25905510066621423
+      ]
+    },
+    "M3 vs M4": {
+      "wins": 2,
+      "losses": 3,
+      "ties": 0,
+      "p": 1.0,
+      "diffs": [
+        -0.009322693127444825,
+        0.015125099634486383,
+        0.010942937968578814,
+        -0.004765088308552268,
+        -0.0033235602677136877
+      ]
+    },
+    "M2 vs M1": {
+      "wins": 3,
+      "losses": 2,
+      "ties": 0,
+      "p": 1.0,
+      "diffs": [
+        0.19441789145576377,
+        0.023077300461239014,
+        -0.04801881683628728,
+        0.0712696999819859,
+        -0.270352408141266
+      ]
+    },
+    "M3x vs M2": {
+      "wins": 5,
+      "losses": 0,
+      "ties": 0,
+      "p": 0.0625,
+      "diffs": [
+        0.07009476069866316,
+        0.05877616428335608,
+        0.056766241598097955,
+        0.02404250337477326,
+        0.3546409635673557
+      ]
+    },
+    "M3x vs M3": {
+      "wins": 5,
+      "losses": 0,
+      "ties": 0,
+      "p": 0.0625,
+      "diffs": [
+        0.06917257520064213,
+        0.03077141399614436,
+        0.04641530097129254,
+        0.00800513890438126,
+        0.34334365609230394
+      ]
+    }
+  },
+  "changed_since_freeze": []
+}

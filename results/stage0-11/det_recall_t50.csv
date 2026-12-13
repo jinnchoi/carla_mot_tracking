@@ -1,0 +1,9 @@
+dets,class,cond,precision,GT_all,recall_all,GT_small,recall_small,GT_mid,recall_mid,GT_large,recall_large
+dets,Pedestrian,clear,0.889,5710,0.499,3828,0.342,1780,0.813,102,0.922
+dets,Pedestrian,rain,0.789,3285,0.189,2415,0.04,810,0.595,60,0.717
+dets,Pedestrian,night,0.845,4799,0.431,3593,0.327,1000,0.723,206,0.825
+dets,Pedestrian,all,0.86,13794,0.402,9836,0.262,3590,0.739,368,0.834
+dets,Car,clear,0.956,2008,0.739,1494,0.671,409,0.924,105,0.981
+dets,Car,rain,0.96,2085,0.835,586,0.531,921,0.935,578,0.984
+dets,Car,night,0.746,1035,0.377,862,0.268,110,0.882,63,0.984
+dets,Car,all,0.93,5128,0.705,2942,0.525,1440,0.928,746,0.984

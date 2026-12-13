@@ -1,0 +1,77 @@
+{
+  "detector": "A1",
+  "imgsz": 960,
+  "weights": "C:/autonomous/runs/detect/carla_y8n_e100/weights/best.pt",
+  "det_dir": "dets_A1",
+  "tracker_args": [
+    "--gmc",
+    "--oru",
+    "--ocr"
+  ],
+  "candidates": {
+    "A0": {
+      "macro_IDF1": 0.50271342432621,
+      "rain_small_ped_recall": 0.18421052631578946,
+      "night_car_precision": 0.10879284649776454,
+      "Car_clear_MOTA": 0.7133550488599348,
+      "excluded": "밤 승용차 정밀도"
+    },
+    "A1": {
+      "macro_IDF1": 0.5325917124128083,
+      "rain_small_ped_recall": 0.26555023923444976,
+      "night_car_precision": 0.19174757281553398,
+      "Car_clear_MOTA": 0.7350705754614549,
+      "excluded": ""
+    },
+    "B0": {
+      "macro_IDF1": 0.5252489819448339,
+      "rain_small_ped_recall": 0.24043062200956938,
+      "night_car_precision": 0.14238952536824878,
+      "Car_clear_MOTA": 0.7231270358306189,
+      "excluded": "밤 승용차 정밀도"
+    },
+    "B1": {
+      "macro_IDF1": 0.550428667136345,
+      "rain_small_ped_recall": 0.2021531100478469,
+      "night_car_precision": 0.14513788098693758,
+      "Car_clear_MOTA": 0.8219326818675353,
+      "excluded": "밤 승용차 정밀도"
+    },
+    "C1": {
+      "macro_IDF1": 0.5568782682803911,
+      "rain_small_ped_recall": 0.2715311004784689,
+      "night_car_precision": 0.16111111111111112,
+      "Car_clear_MOTA": 0.8273615635179153,
+      "excluded": "밤 승용차 정밀도"
+    },
+    "C2": {
+      "macro_IDF1": 0.5462981863941164,
+      "rain_small_ped_recall": 0.284688995215311,
+      "night_car_precision": 0.09502262443438914,
+      "Car_clear_MOTA": 0.8045602605863192,
+      "excluded": "밤 승용차 정밀도"
+    }
+  },
+  "selected_at": "2026-12-13 10:51:05",
+  "recovery": {
+    "variant": "T1P",
+    "low_thr": 0.1,
+    "margin": 0.0,
+    "low_classes": "0",
+    "mota_drop": {
+      "T0": 0.0,
+      "T1": 0.37909992372234935,
+      "T2": 0.37299771167048046,
+      "T1P": 0.0,
+      "T2P": 0.0
+    },
+    "macro": {
+      "T0": 0.5325917124128083,
+      "T1": 0.5376514579139259,
+      "T2": 0.5386291305058931,
+      "T1P": 0.5554565901322998,
+      "T2P": 0.5552010130353707
+    },
+    "decided_at": "2026-12-13 11:09:46"
+  }
+}

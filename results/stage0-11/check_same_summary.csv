@@ -1,0 +1,9 @@
+method,class,condition,MOTA,IDF1,IDSW,GT
+sort_yolo_i960_gmc-oru-ocr,Pedestrian,clear,0.519,0.537,52,5710
+sort_yolo_i960_gmc-oru-ocr,Pedestrian,rain,0.146,0.285,14,3285
+sort_yolo_i960_gmc-oru-ocr,Pedestrian,night,0.388,0.516,30,4799
+sort_yolo_i960_gmc-oru-ocr,Pedestrian,all,0.384,0.481,96,13794
+sort_yolo_i960_gmc-oru-ocr,Car,clear,0.693,0.768,7,2008
+sort_yolo_i960_gmc-oru-ocr,Car,rain,0.75,0.818,11,2085
+sort_yolo_i960_gmc-oru-ocr,Car,night,0.233,0.449,4,1035
+sort_yolo_i960_gmc-oru-ocr,Car,all,0.623,0.737,22,5128

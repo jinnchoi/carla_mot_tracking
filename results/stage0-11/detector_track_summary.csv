@@ -1,0 +1,17 @@
+method,class,condition,MOTA,IDF1,IDSW,GT
+sort_yolo,Pedestrian,clear,0.399,0.489,39,5710
+sort_yolo,Pedestrian,rain,0.119,0.213,14,3285
+sort_yolo,Pedestrian,night,0.388,0.5,27,4799
+sort_yolo,Pedestrian,all,0.329,0.439,80,13794
+sort_yolo,Car,clear,0.638,0.727,8,2008
+sort_yolo,Car,rain,0.766,0.84,11,2085
+sort_yolo,Car,night,0.171,0.43,4,1035
+sort_yolo,Car,all,0.596,0.722,23,5128
+sort_yolo_y26,Pedestrian,clear,0.468,0.456,40,5710
+sort_yolo_y26,Pedestrian,rain,0.051,0.296,13,3285
+sort_yolo_y26,Pedestrian,night,0.292,0.452,19,4799
+sort_yolo_y26,Pedestrian,all,0.308,0.42,72,13794
+sort_yolo_y26,Car,clear,0.605,0.693,7,2008
+sort_yolo_y26,Car,rain,0.793,0.836,9,2085
+sort_yolo_y26,Car,night,-0.444,0.332,5,1035
+sort_yolo_y26,Car,all,0.469,0.663,21,5128

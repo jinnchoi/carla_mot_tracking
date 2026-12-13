@@ -1,0 +1,151 @@
+{
+  "frozen_at": "2026-12-13 11:10:44",
+  "detector": "A1",
+  "weights": "C:/autonomous/runs/detect/carla_y8n_e100/weights/best.pt",
+  "imgsz": 960,
+  "weights_sha256": "859fe44b7f7c887a582ee4defa66ecc14c6e45475bbc60ef7cf8abe3d01e0f54",
+  "base_weights": "C:/autonomous/runs/detect/carla_y8n_e100/weights/best.pt",
+  "base_weights_sha256": "859fe44b7f7c887a582ee4defa66ecc14c6e45475bbc60ef7cf8abe3d01e0f54",
+  "tracker_args": [
+    "--gmc",
+    "--oru",
+    "--ocr",
+    "--low-thr",
+    "0.1",
+    "--low-classes",
+    "0"
+  ],
+  "recovery": {
+    "variant": "T1P",
+    "low_thr": 0.1,
+    "margin": 0.0,
+    "low_classes": "0",
+    "mota_drop": {
+      "T0": 0.0,
+      "T1": 0.37909992372234935,
+      "T2": 0.37299771167048046,
+      "T1P": 0.0,
+      "T2P": 0.0
+    },
+    "macro": {
+      "T0": 0.5325917124128083,
+      "T1": 0.5376514579139259,
+      "T2": 0.5386291305058931,
+      "T1P": 0.5554565901322998,
+      "T2P": 0.5552010130353707
+    },
+    "decided_at": "2026-12-13 11:09:46"
+  },
+  "methods": {
+    "M1": "A0(기존 가중치, 640) + 기본 SORT",
+    "M2": "A1(기존 가중치, 960) + 내 SORT(카메라 보정+ORU+OCR)",
+    "M3": "A1(960) + 내 SORT + 복구 T1P",
+    "M4": "BoT-SORT(high 0.5, buffer 60) + A1 가중치, 960",
+    "M3x": "참고: C1(960, 960 + 표적 데이터) + M3와 같은 추적 설정 (조정용 규칙에서 제외된 후보, 시험용 열기 전에 추가)"
+  },
+  "botsort": {
+    "cfg": "botsort",
+    "high": 0.5,
+    "buffer": 60
+  },
+  "exploratory": {
+    "name": "C1",
+    "weights": "C:/autonomous/upgrade_v2/runs/C1_i960_e30_b8_s0/weights/last.pt",
+    "imgsz": 960,
+    "desc": "960 + 표적 데이터",
+    "weights_sha256": "e1099c72faa274a1d5d6392cd0d8c67b7faeb16df7aa727351be782455c76704"
+  },
+  "goals_vs_A1": {
+    "rain_small_ped_recall": 0.1,
+    "night_car_precision": 0.05,
+    "macro_IDF1": 0.0
+  },
+  "scripts_sha256": {
+    "sort_tracker.py": "64a007800d111b2fc38f9168a5c119e207e2a8ce07bd9343a099fad357c46c33",
+    "run_tracker.py": "6ffdcf752cdb577d5d515a30ae761a7d423e4c7fad9103469c4d898fa17e3f15",
+    "gmc.py": "e8e1c5f67d9bb5a92c211a70997aa0941fd26aa9a865ce821b870f5c9289a35a",
+    "eval_mot.py": "ed98b1b3cb09016fb68ef15fea9e0fd2c3c4bdcdccdcea6f7b20cf5757f4e7de",
+    "det_recall.py": "2480e3cf3e31962df5aaf17d700b33b854676455984681a2a6d642fb4bb1ac19",
+    "cache_detections_plus.py": "7dd84d2d79b30d8056b61e1913041a2333054ca8a895b85d822a88839e148b37",
+    "run_bytetrack.py": "2b33a75b8220ee93b7932757909be1b09a5692dad8bef6ec227d9c34c1a989fb",
+    "final_v2.py": "ad5c0a4dfe6faff4cdfeb9af4668aea7c837aa6aaac3299c4027dce25a47fb02",
+    "tp_paths.py": "5787591f3117d0d27dbae689b580dc4d6280934ac12898a9d0efb332663e725a"
+  },
+  "selection": {
+    "detector": "A1",
+    "imgsz": 960,
+    "weights": "C:/autonomous/runs/detect/carla_y8n_e100/weights/best.pt",
+    "det_dir": "dets_A1",
+    "tracker_args": [
+      "--gmc",
+      "--oru",
+      "--ocr"
+    ],
+    "candidates": {
+      "A0": {
+        "macro_IDF1": 0.50271342432621,
+        "rain_small_ped_recall": 0.18421052631578946,
+        "night_car_precision": 0.10879284649776454,
+        "Car_clear_MOTA": 0.7133550488599348,
+        "excluded": "밤 승용차 정밀도"
+      },
+      "A1": {
+        "macro_IDF1": 0.5325917124128083,
+        "rain_small_ped_recall": 0.26555023923444976,
+        "night_car_precision": 0.19174757281553398,
+        "Car_clear_MOTA": 0.7350705754614549,
+        "excluded": ""
+      },
+      "B0": {
+        "macro_IDF1": 0.5252489819448339,
+        "rain_small_ped_recall": 0.24043062200956938,
+        "night_car_precision": 0.14238952536824878,
+        "Car_clear_MOTA": 0.7231270358306189,
+        "excluded": "밤 승용차 정밀도"
+      },
+      "B1": {
+        "macro_IDF1": 0.550428667136345,
+        "rain_small_ped_recall": 0.2021531100478469,
+        "night_car_precision": 0.14513788098693758,
+        "Car_clear_MOTA": 0.8219326818675353,
+        "excluded": "밤 승용차 정밀도"
+      },
+      "C1": {
+        "macro_IDF1": 0.5568782682803911,
+        "rain_small_ped_recall": 0.2715311004784689,
+        "night_car_precision": 0.16111111111111112,
+        "Car_clear_MOTA": 0.8273615635179153,
+        "excluded": "밤 승용차 정밀도"
+      },
+      "C2": {
+        "macro_IDF1": 0.5462981863941164,
+        "rain_small_ped_recall": 0.284688995215311,
+        "night_car_precision": 0.09502262443438914,
+        "Car_clear_MOTA": 0.8045602605863192,
+        "excluded": "밤 승용차 정밀도"
+      }
+    },
+    "selected_at": "2026-12-13 10:51:05",
+    "recovery": {
+      "variant": "T1P",
+      "low_thr": 0.1,
+      "margin": 0.0,
+      "low_classes": "0",
+      "mota_drop": {
+        "T0": 0.0,
+        "T1": 0.37909992372234935,
+        "T2": 0.37299771167048046,
+        "T1P": 0.0,
+        "T2P": 0.0
+      },
+      "macro": {
+        "T0": 0.5325917124128083,
+        "T1": 0.5376514579139259,
+        "T2": 0.5386291305058931,
+        "T1P": 0.5554565901322998,
+        "T2P": 0.5552010130353707
+      },
+      "decided_at": "2026-12-13 11:09:46"
+    }
+  }
+}

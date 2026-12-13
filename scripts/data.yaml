@@ -1,0 +1,6 @@
+train: C:/autonomous/dataset/train
+val: C:/autonomous/dataset/val
+test:
+
+nc: 8
+names: ['Pedestrian', 'Rider', 'Car', 'Truck', 'Bus', 'Train', 'Motorcycle', 'Bicycle']

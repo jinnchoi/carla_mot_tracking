@@ -1,0 +1,42 @@
+# make_repo.py가 C:\termproject_repo 에 .gitignore 로 복사합니다.
+# 혹시 큰 파일이 섞여 들어와도 커밋되지 않게 막는 안전장치입니다.
+
+# 가상환경, 캐시
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# 데이터와 학습 결과 (용량이 큼)
+dataset*/
+seqs/
+train_clips/
+dets*/
+gmc/
+runs/
+_incomplete/
+
+# 큰 파일 형식
+*.mp4
+*.avi
+*.npy
+*.npz
+*.zip
+*.jpg
+*.jpeg
+
+# 가중치는 weights/ 안의 것만 허용 (make_repo.py --with-weights)
+*.pt
+!weights/*.pt
+
+# 그림은 docs/ 와 results/ 의 png만 허용
+*.png
+!docs/**/*.png
+!scripts/figs/*.png
+!results/**/*.png
+
+# 기타
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

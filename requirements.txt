@@ -1,0 +1,14 @@
+# Python 3.11.8, Windows 11, RTX 3080 Ti 에서 확인한 버전입니다.
+# PyTorch는 GPU에 맞는 것을 먼저 설치합니다 (예: CUDA 12.8)
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+ultralytics==8.4.233
+numpy
+opencv-python
+scipy
+motmetrics
+lap
+matplotlib
+pillow
+imageio-ffmpeg
+# CARLA 0.9.16 서버와 같은 버전의 Python API (데이터를 새로 찍을 때만 필요)
+carla==0.9.16
