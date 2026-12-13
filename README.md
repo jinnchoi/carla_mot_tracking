@@ -18,7 +18,7 @@ CARLA 0.9.16에서 직접 찍은 주행 영상으로 YOLOv8n 탐지기를 학습
 
 ## 데모 영상 (1분)
 
-DEMO_VIDEO_HERE
+https://github.com/user-attachments/assets/8610a6c2-4c9a-4be1-a3df-cabc5a664bcd
 
 M1(시작점) · M3(선택한 방법) · M3x(참고 비교)를 같은 시험 영상에서 나란히 보여 줍니다. 채점과 같게 높이 15px 이상 상자만 그렸습니다.
 
